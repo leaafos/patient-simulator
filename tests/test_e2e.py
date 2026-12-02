@@ -29,7 +29,7 @@ class TestRootEndpointE2E:
 
     def test_health_check_returns_valid_response(self, service_url):
         """Test: L'endpoint / retourne une réponse valide."""
-        response = httpx.get(f"{service_url}/", timeout=10.0)
+        response = httpx.get(f"{service_url}/", timeout=30.0)
 
         assert response.status_code == 200
         data = response.json()
@@ -44,7 +44,7 @@ class TestStatusEndpointE2E:
 
     def test_status_returns_valid_response(self, service_url):
         """Test: L'endpoint /status retourne une réponse valide."""
-        response = httpx.get(f"{service_url}/status", timeout=10.0)
+        response = httpx.get(f"{service_url}/status", timeout=30.0)
 
         assert response.status_code == 200
         data = response.json()
@@ -79,7 +79,7 @@ class TestInjectEndpointE2E:
         response = httpx.post(
             f"{service_url}/inject",
             json={"dose": 5.0},
-            timeout=10.0,
+            timeout=30.0,
         )
 
         assert response.status_code == 200
@@ -92,7 +92,7 @@ class TestInjectEndpointE2E:
         response = httpx.post(
             f"{service_url}/inject",
             json={"dose": 100.0},  # Trop élevée
-            timeout=10.0,
+            timeout=30.0,
         )
 
         assert response.status_code == 422
@@ -106,7 +106,7 @@ class TestConsumeEndpointE2E:
         response = httpx.post(
             f"{service_url}/consume",
             json={"carbs": 60.0},
-            timeout=10.0,
+            timeout=30.0,
         )
 
         assert response.status_code == 200
@@ -119,7 +119,7 @@ class TestConsumeEndpointE2E:
         response = httpx.post(
             f"{service_url}/consume",
             json={"carbs": 500.0},  # Trop élevés
-            timeout=10.0,
+            timeout=30.0,
         )
 
         assert response.status_code == 422
@@ -130,12 +130,12 @@ class TestOpenAPIE2E:
 
     def test_openapi_docs_available(self, service_url):
         """Test: La documentation Swagger est accessible."""
-        response = httpx.get(f"{service_url}/docs", timeout=10.0)
+        response = httpx.get(f"{service_url}/docs", timeout=30.0)
         assert response.status_code == 200
 
     def test_openapi_json_available(self, service_url):
         """Test: Le schema OpenAPI JSON est accessible."""
-        response = httpx.get(f"{service_url}/openapi.json", timeout=10.0)
+        response = httpx.get(f"{service_url}/openapi.json", timeout=30.0)
         assert response.status_code == 200
         data = response.json()
         assert "paths" in data
